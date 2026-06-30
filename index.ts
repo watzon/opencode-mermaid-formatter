@@ -1,10 +1,10 @@
 import type { Plugin, Hooks } from "@opencode-ai/plugin";
 import { render } from "mermaid2term";
 
-export const FormatMermaid: Plugin = async () => {
+const FormatMermaid: Plugin = async () => {
   return {
     "experimental.text.complete": async (
-      input: { sessionID: string; messageID: string; partID: string },
+      _input: { sessionID: string; messageID: string; partID: string },
       output: { text: string }
     ) => {
       try {
@@ -19,6 +19,8 @@ export const FormatMermaid: Plugin = async () => {
     },
   } as Hooks;
 };
+
+export default FormatMermaid;
 
 const MERMAID_BLOCK_REGEX = /```mermaid\s*\n([\s\S]*?)```/g;
 
@@ -62,5 +64,3 @@ function renderMermaidToAscii(mermaidCode: string): string {
     charset: "unicode",
   });
 }
-
-export default FormatMermaid;
